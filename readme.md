@@ -85,7 +85,7 @@ NODE_ENV=development
 FRONTEND_URL=http://localhost:5173
 ```
 
-⚠️ Use `mongo` as the hostname (Docker service name), not `localhost`.
+⚠️ Use `mongo` as the hostname (Docker service name), not `localhost` when docker is used for running the application
 
 ---
 
@@ -124,7 +124,7 @@ docker compose up -d
 ### Run seeders
 
 ```
-docker compose exec pms-backend sh
+docker compose exec backend sh
 
 node src/database/seeder/index.js
 ```
@@ -137,7 +137,6 @@ node src/database/seeder/index.js
 | -------- | ------------------------------ |
 | Frontend | http://localhost:5173          |
 | Backend  | http://localhost:3000          |
-| MongoDB  | Internal (Docker network only) |
 
 MongoDB is not exposed to the host to avoid port conflicts.
 
@@ -180,4 +179,4 @@ Uploaded files are stored at:
 backend/uploads/
 ```
 
-To persist uploads across rebuilds, ensure volume mapping is enabled in `docker-compose.yml`.
+To persist uploads across rebuilds, volume mapping should be enabled in `docker-compose.yml`.
